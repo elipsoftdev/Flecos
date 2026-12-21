@@ -1,0 +1,2 @@
+# Datos de fundación
+[Modelo relacional](../../docs/architecture/data-model.md). Sesión delimita actor y alcance. Registro idempotente único por actor, operación y clave con huella y respuesta mínima. Evento con identidad, agregado, versión, fecha, intentos y vencimiento de reclamación. Índice por estado y próxima ejecución. Auditoría sin edición de negocio. Comando, cambio, resultado y evento comparten transacción. Las denegaciones se registran fuera del rollback sin copiar cuerpos. Probar con agregados sintéticos aislados.

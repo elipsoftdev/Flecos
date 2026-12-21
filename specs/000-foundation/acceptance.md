@@ -1,0 +1,11 @@
+# Casos de aceptación previstos
+- A000-01 · R000-01 · Given un import de persistencia en UI o un tipo incompatible, When se corre control de límites y tipos, Then falla la comprobación y pasa al retirar el defecto.
+- A000-02 · R000-02 · Given una configuración de pruebas con destino productivo o sin secreto, When se intenta iniciar, Then aborta antes de conectar y no imprime valores.
+- A000-03 · R000-03 · Given dos sesiones invitadas, dos cuentas y un operador de taller, When intentan leer un recurso ajeno o confirmar pagos sin rol de caja, Then ningún intento obtiene datos ni modifica el libro.
+- A000-04 · R000-04 · Given dos solicitudes iguales y un fallo antes del commit, When se reintenta concurrentemente, Then solo persiste un resultado, una auditoría de éxito y un evento, la misma clave con contenido distinto da conflicto.
+- A000-05 · R000-05 · Given un evento entregado cuyo acuse se perdió, When vence el arrendamiento, Then se verifica resultado o se escala sin envío ciego.
+- A000-06 · R000-06 · Given cotización USD y tasa vencida, When se solicita pago en bolívares, Then se bloquea esa conversión sin alterar el original ni extender vigencia.
+- A000-07 · R000-07 · Given una imagen privada y un fallo del adaptador, When un tercero consulta y el operador revisa registros, Then sin acceso cruzado ni URL privada en trazas, queda correlación y alarma.
+- A000-08 · R000-08 · Given una vista de prueba a 320 px con error de validación, When se navega con teclado y lector, Then foco visible, error anunciado y acción alcanzable sin desplazamiento lateral.
+- A000-09 · R000-09 · Given dos comandos elegibles para el último recurso y otro sin pago, When se ejecutan en paralelo, Then uno consigue el conjunto completo, el impago ninguno y no hay saldo de recurso negativo.
+- R000-02 · Given esquema vacío desechable y copia previa, When se aplica la migración de ensayo y se restaura, Then estructura y recuentos coinciden con el origen.

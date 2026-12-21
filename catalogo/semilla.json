@@ -1,0 +1,5 @@
+{"colores":["Negro","Verde oscuro","Crema","Rojo","Azul marino","Fucsia","Blanco","Oliva"],"tallas":[2,4,6,8,10,12,14,16],"productos":[
+{"nombre":"Jean stretch","precio":50,"modelos":["J1","J2","J3"],"talla":true},
+{"nombre":"Crop top","precio":20,"modelos":["Blanco","Negro"]},
+{"nombre":"Traigo mi jean","precio":35,"propia":true},
+{"nombre":"Traigo mi franela","precio":15,"propia":true}]}

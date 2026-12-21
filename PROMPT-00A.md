@@ -1,0 +1,15 @@
+# FLECOS | LOOP 00-A | Preparar el desarrollo SDD
+Actúa como responsable técnico de FLECOS. Audita el repositorio, respeta AGENTS.md y los cambios existentes. Lee README, docs/01 a 04, specs/001-comercio/spec.md, catalogo, demo y tests. Ejecuta node construir.mjs y node --test. Documenta la línea base y cualquier limitación. Preserva originales y simuladores.
+
+Prevalecen las decisiones confirmadas de la especificación 001 y el orden actualizado del documento 03. Prohibido reservar por tiempo sin pago verificado. Ofrecer mitad o total. La cuenta y las políticas entran en ciclo 01. El registro obligatorio al comprar está abierto. El probador real sigue en 06. No supongas titular, RIF, plazos, medios de autenticación ni reglas de pérdida de anticipos.
+
+Coordina análisis de negocio, arquitectura, datos, UX, API, seguridad, QA y operación por agentes si están disponibles, sin solapar escrituras. Consolida y audita. No declares pruebas ni revisiones no realizadas.
+
+1. Crea o completa AGENTS.md y docs/constitution.md con gobernanza SDD, criterios de entrada y salida, ramas, trazabilidad, pruebas, evidencias, privacidad y control de cambios. Clasifica cada decisión como confirmada, propuesta, abierta o bloqueada.
+2. Documenta arquitectura modular Next.js, React, TypeScript estricto, PostgreSQL propio, worker, almacenamiento privado, Coolify y Cloudflare. Evalúa ORM en ADR. Prepara modelo ER, estados, restricciones, contratos OpenAPI, roles, transacciones, idempotencia, auditoría y eventos de salida.
+3. Prepara specs/000-foundation y amplía specs/001-comercio sin perder requisitos. Desglosa catálogo, configurador, carrito, inventario, pedidos web y WhatsApp, pagos, panel, cuenta y políticas. Incluye spec.md, plan.md, tasks.md, acceptance.md, data-model.md y contracts por módulo cuando corresponda. Añade mapa móvil, estados y wireframes con identidad crema y borgoña. Para ciclos 02 a 06 registra alcance, dependencias y preguntas.
+4. Convierte T01 a T12 en escenarios Given/When/Then con pruebas previstas. Añade recuperación de cuenta, acceso indebido, reversos, prendas propias, reembolsos, mensajes duplicados, protección de fotos y comprobación de términos en ambos canales. Separa escenarios pendientes de pruebas ejecutadas.
+5. Usa docs/04-Politicas.md como borrador. Prepara matriz de política, página, responsable, evidencia, fuente jurídica y validación pendiente. No presentes proyectos de ley como normas vigentes. Identifica condiciones de publicación y revisión fiscal y legal en Venezuela.
+6. Entrega docs/traceability.md, docs/open-questions.md, docs/testing-strategy.md, docs/roadmap.md e informe en docs/audits con cambios, cobertura, conflictos, dependencias, tareas paralelizables y recomendaciones. Clasifica preguntas por bloqueo de fundación, módulo o publicación. Emite veredictos separados para 00-B, 01 y publicación. Prepara el prompt 00-B y detente.
+
+En este ciclo solo documentación, contratos y validaciones locales. Sin aplicación productiva, migraciones reales, credenciales, servicios externos, push, merge ni despliegue.

@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLECOS · Carrito de prueba</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 5%;max-width:1080px;background:#faf5eb;color:#58172a;font:16px/1.5 system-ui}header{text-align:center;border-bottom:1px solid #c6a6a3;padding:16px 0 28px}h1,h2{font:normal 34px Georgia;margin:0 0 18px}h1{font-size:clamp(48px,10vw,96px);letter-spacing:.04em;margin:0}small{font-size:11px;letter-spacing:.14em}main{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:32px}section{padding:22px 0}aside{background:#f1e4de;padding:24px;border-radius:6px}select,button{background:#fffcf6;border:1px solid #bc9698;padding:12px;width:100%;font:inherit;color:inherit;border-radius:4px;margin:6px 0 15px}button{cursor:pointer;background:#61132b;color:white}button:hover{background:#852944}article{border-bottom:1px solid #cbaaa4;margin-bottom:16px;padding-bottom:8px}article button{padding:4px 10px;margin:6px 0;font-size:14px;width:auto}p{font-size:14px}strong{display:block;font:26px Georgia;margin-top:18px}footer{margin:30px 0;font-size:13px}@media(max-width:680px){main{display:block;margin-top:10px}aside{padding:18px}}
+</style>
+<header><h1>FLECOS</h1><small>CARACAS &nbsp; / &nbsp; HECHO A PEDIDO</small></header>
+<main><section><h2>Arma tu combinación</h2>
+<label>Prenda o servicio<select id="producto"></select></label>
+<div id="opciones"></div><label>Color del fleco<select id="color"></select></label>
+<button id="agregar"></button><p id="nota"></p><div role="status" id="aviso"></div></section>
+<aside><h2>Tu carrito</h2><div id="lineas"></div>
+<label>Forma de pago<select id="pago"><option value="50">Anticipo del 50 %</option><option value="100">Pago completo</option></select></label>
+<div aria-live="polite" id="cuenta"></div></aside></main>
+<footer>PROTOTIPO LOCAL · Precios de referencia en USD, sin envío. No se comprueba inventario ni se realizan cobros. El carrito se vacía al recargar.</footer>
+<script>
+function resumen(items,porcentaje){
+ const total=items.reduce((s,p)=>s+p.precio,0)
+ const revision=items.reduce((s,p)=>s+(p.propia?p.precio:0),0)
+ const abono=(total-revision)*porcentaje/100
+ return {total,revision,abono,saldo:total-revision-abono}
+}
+if(typeof module!=='undefined')module.exports=resumen
+
+const datos={"colores":["Negro","Verde oscuro","Crema","Rojo","Azul marino","Fucsia","Blanco","Oliva"],"tallas":[2,4,6,8,10,12,14,16],"productos":[
+{"nombre":"Jean stretch","precio":50,"modelos":["J1","J2","J3"],"talla":true},
+{"nombre":"Crop top","precio":20,"modelos":["Blanco","Negro"]},
+{"nombre":"Traigo mi jean","precio":35,"propia":true},
+{"nombre":"Traigo mi franela","precio":15,"propia":true}]}
+
+const el=id=>document.getElementById(id), lista=a=>a.map(x=>'<option>'+x+'</option>').join(''), usd=n=>'$'+n.toFixed(2).replace('.',',')
+const items=[], actual=()=>datos.productos[el('producto').selectedIndex]
+el('producto').innerHTML=lista(datos.productos.map(p=>p.nombre))
+el('color').innerHTML=lista(datos.colores)
+function cambio(){
+ const p=actual()
+ el('opciones').innerHTML=p.propia?'':'<label>'+(p.talla?'Modelo':'Color de la prenda')+'<select id="base">'+lista(p.modelos)+'</select></label>'+(p.talla?'<label>Talla<select id="talla">'+lista(datos.tallas)+'</select></label>':'<p>Talla única</p>')
+ el('nota').textContent=p.propia?'Revisamos tu prenda antes de confirmar el trabajo y solicitar el pago.':'Plazo estimado de confección de 24 a 48 h desde la confirmación del taller.'
+ el('agregar').textContent='Agregar al carrito · '+usd(p.precio)
+ el('aviso').textContent=''
+}
+function pintar(){
+ el('lineas').innerHTML=items.map((p,i)=>'<article><b>'+p.nombre+' · '+usd(p.precio)+'</b><br>'+p.detalle+'<br><button data-i="'+i+'">Quitar</button></article>').join('')||'<p>Aún no has elegido una prenda.</p>'
+ const r=resumen(items,Number(el('pago').value))
+ el('cuenta').innerHTML='Total estimado · '+usd(r.total)+'<br>Pendiente de inspección · '+usd(r.revision)+'<strong>Pago inicial · '+usd(r.abono)+'</strong><p>Saldo de prendas FLECOS · '+usd(r.saldo)+'</p>'+(r.revision?'<p>Las prendas propias se cobran por separado después de la inspección.</p>':'')
+}
+el('producto').onchange=cambio
+el('pago').onchange=pintar
+el('lineas').onclick=e=>{if(e.target.matches('button')){items.splice(Number(e.target.dataset.i),1);el('aviso').textContent='';pintar()}}
+el('agregar').onclick=()=>{
+ const p=actual()
+ items.push({...p,detalle:(p.propia?'Por inspeccionar':el('base').value+' · '+(p.talla?'Talla '+el('talla').value:'Talla única'))+' · Fleco '+el('color').value})
+ el('aviso').textContent='Agregado al carrito ('+items.length+')'
+ pintar()
+}
+cambio();pintar()
+</script></html>

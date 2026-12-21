@@ -1,0 +1,32 @@
+# Credenciales y entornos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.credentials*
+*service-account*.json
+.aws/
+.ssh/
+secrets/
+credentials/
+
+# Dependencias y artefactos
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+*.tsbuildinfo
+*.zip
+*.tar
+*.tar.gz
+*.7z
+.cache/
+.DS_Store
+Thumbs.db
+
+*.zip.sha256
