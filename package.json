@@ -1,13 +1,32 @@
 {
-  "name": "flecos-static-poc",
-  "version": "0.1.0",
+  "name": "flecos-monorepo",
+  "version": "0.0.0",
   "private": true,
-  "description": "POC estática de FLECOS",
-  "scripts": {
-    "test": "node --test tests/*.test.cjs",
-    "start": "python3 -m http.server 8080"
-  },
+  "type": "module",
   "engines": {
-    "node": ">=18"
-  }
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@flecos/web",
+    "build": "npm run build --workspace=@flecos/web",
+    "start": "npm run start --workspace=@flecos/web --",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/foundation/*.test.ts",
+    "migrate": "node scripts/migrate.mjs",
+    "worker": "npm run start --workspace=@flecos/worker",
+    "test:legacy": "node --test tests/*.test.js",
+    "test:db": "node --test tests/integration/foundation.integration.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/pg": "^8.15.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "npm@11.16.0"
 }

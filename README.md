@@ -1,35 +1,41 @@
-# FLECOS · POC estática
+# FLECOS • Proyecto tecnológico
+Caracas · @flecos.ccs · Inicio del proyecto · 20 de diciembre de 2026
 
-Demostración navegable de FLECOS SHOP para Venezuela. El sitio funciona con HTML, CSS y JavaScript sin servicios externos ni dependencias de ejecución.
+## Estructura del monorepo · 00-B
 
-## Abrir la POC
+- apps/web · Next.js, rutas de salud y entrada web.
+- apps/worker · consumidor local de outbox.
+- packages/foundation · dominio, configuración y acceso PostgreSQL compartidos.
+- migrations y scripts · migraciones y utilidades locales restringidas.
+- tests · pruebas de estructura, dominio, integración y simuladores históricos.
+- docs y specs · decisiones, contratos, trazabilidad y auditorías.
 
-Abrir `index.html` en un navegador o ejecutar `python3 -m http.server 8080` y visitar http://localhost:8080. Para las pruebas de lógica se necesita Node.js 18 o posterior y se ejecuta `npm test`.
+## Verificación local
 
-## Recorridos disponibles
+Usar Node 24 y npm. Una vez disponible el lockfile verificado, ejecutar npm ci, npm run typecheck, node --test y npm run build. Para pruebas SQL usar exclusivamente una base flecos_test aislada y las instrucciones de scripts/rollback-local.mjs. Consultar el estado real en docs/audits/007-monorepo-scaffold.md.
 
-- Colección con tres referencias de jean y dos crop tops, filtros, tallas, largos y colores.
-- Personalización de prendas propias, una o dos filas de flecos y segundo color.
-- Guía para medir una prenda existente y comparar con medidas reales del modelo.
-- Probador visual esquemático con foto local opcional y posición ajustable. La imagen no sale del navegador y se libera al cerrar.
-- Bolsa, registro y OTP simulados, cotización, anticipo o pago completo.
-- Seguimiento, reclamos y panel de operación con estados de caja, taller y despacho.
-- Cleo con respuestas de ejemplo y políticas en borrador.
+00-B sigue pendiente de validación completa. No iniciar ciclo 01 ni desplegar.
+## Objetivo
+Que una clienta pueda pasar de un reel a un pedido listo para coser, sin repetir por WhatsApp lo que ya eligió. El equipo debe saber qué producir, con qué materiales, para cuándo y cuánto queda por cobrar.
 
-El código OTP de demostración es 123456. Usar datos ficticios. Los pedidos y la sesión existen solo mientras la página permanezca abierta. No hay pagos, mensajería, autenticación real, persistencia ni consultas bancarias. Los importes son referencias en USD. Las tarifas de prendas propias son propuestas sujetas a revisión. Las medidas específicas de cada modelo requieren datos de la marca.
+## Cómo trabajar aquí
+1. Empezar por docs/03-Plan.md, que define las prioridades y controles vigentes. Leer docs/01-Negocio.md y completar las decisiones comerciales abiertas.
+2. Revisar docs/02-Plataforma.md para los flujos y las pruebas de aceptación.
+3. Abrir demo/index.html en un navegador. El carrito de prueba funciona localmente. Los códigos J1 a J3 son referencias provisionales. No captura datos, persiste pedidos ni cobra.
+4. La semilla está en catalogo/semilla.json. En desarrollo, ejecutar node construir.mjs y después node --test. El HTML se genera desde demo/plantilla.html y demo/reglas.js.
+5. Registrar cada iteración en docs/03-Plan.md con alcance, cambios, pruebas, pendientes y decisión de publicación.
 
-## Fotografías
+## Estado
+Análisis y prototipo local. La tienda conectada, la verificación de identidad, las imágenes y WhatsApp requieren implementación. No hay credenciales, despliegue ni datos reales de clientas. La carpeta es independiente de Garden World. Usar el ZIP como base para abrir el proyecto en el editor.
 
-No se incluyen fotografías generadas. Las zonas de fotografía muestran una composición tipográfica temporal hasta incorporar archivos reales autorizados de @flecos.ccs.
+## Simulación del flujo de cobranza
+Abrir demo/Operacion-Flecos.html. Reportar $25, aprobar en caja, seleccionar una foto de producto y cerrar taller. Reportar el saldo y comprobar el bloqueo hasta aprobar. Para probar prepago, reiniciar y reportar $50. Los pasos se simulan localmente.
 
-Guardar las fotos en `assets/` y asignar las rutas locales en `FLECOS_MEDIA` dentro de `catalog.js`. Registrar el enlace de origen y la autorización de uso de cada foto. Mantener texto alternativo adecuado y revisar permisos de las personas que aparezcan.
+## Revisión del 20 de diciembre de 2026
+Para Codex abrir PROMPT-00A.md. La especificación 001 y el documento 04 distinguen decisiones y borradores. Los simuladores históricos no implementan cuentas, inventario transaccional ni políticas.
 
-## Preparación para Coolify
+El cierre documental y sus límites están en [auditoría 001](docs/audits/001-close-00A.md). Consultar [trazabilidad](docs/traceability.md) y [prompt 00-B](docs/prompt-00-B.md). La cuenta pertenece al ciclo 01. El probador real queda en 06. Git y la autorización de inicio de 00-B siguen pendientes.
 
-Se incluyen `Dockerfile` y `nginx.conf` para una futura publicación como aplicación Dockerfile, con puerto interno 8080. También se puede servir el directorio como sitio estático. No se ha creado ningún recurso de infraestructura, DNS ni despliegue.
+## Reconciliación 00-A.1
 
-## Límites y próximos pasos
-
-Esta POC permite revisar la experiencia y el diseño. El desarrollo de producción sigue el proyecto SDD y requiere autorización independiente. Quedan pendientes identidad y OTP reales, catálogo y medidas verificados, cotizaciones con tasa BCV vigente, pagos conciliados, permisos por rol y titularidad, persistencia, notificaciones de Cleo, foto de taller, logística, privacidad y políticas aprobadas. El panel de prueba carece de seguridad de producción y no debe recibir datos reales.
-
-La producción estimada es de uno a dos días hábiles desde la elegibilidad, con corte a las 10:00 de Caracas y transporte aparte. La POC no calcula promesas de entrega ni consulta feriados. La validación de piezas propias y sus trayectos se cotiza por separado.
+Consultar [decisiones](docs/decisions/product-owner-decisions.md), [reconciliación](docs/audits/002-reconciliation-00A1.md) y [preparación 00-B](docs/audits/003-readiness-00B.md). Las demos y pruebas originales son simulaciones históricas. Sus opciones de retiro y acceso invitado no definen el contrato vigente. La operación aprobada es online, nacional y sin retiro presencial.

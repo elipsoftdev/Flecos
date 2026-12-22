@@ -1,0 +1,4 @@
+# ADR 002 · PROPOSED · responsable de datos
+Se necesita tipado con control de bloqueos, restricciones parciales y migraciones revisables. Evaluar Drizzle ORM frente a SQL parametrizado con un controlador PostgreSQL. A favor de Drizzle, modelos tipados compartibles en infraestructura y diferencias SQL inspeccionables. Riesgos de divergencia de esquema, traducción de consultas críticas y dependencia adicional. SQL directo reduce abstracciones pero exige mantener tipos y mapeos.
+ 
+Antes de adoptar, ensayar localmente migración desde cero y actualización, leer SQL generado, probar rollback y dos conexiones por última unidad con una sola adjudicación, comprobar enteros grandes y decimales sin pérdida. Comparar complejidad y coste de mantenimiento. Si falla, mantener puertos y proponer SQL directo. Sin paquetes instalados ni aprobación inferida.

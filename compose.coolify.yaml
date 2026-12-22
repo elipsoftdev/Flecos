@@ -1,0 +1,59 @@
+# Coolify Git-based Docker Compose application. Foundation staging only.
+# No host ports. Configure a domain only for web when authorized.
+x-foundation: &foundation
+  build:
+    context: .
+    dockerfile: Dockerfile
+  environment: &foundation-env
+    FLECOS_ENV: staging
+    FLECOS_FOUNDATION_ENABLED: "false"
+    PGHOST: db
+    PGPORT: "5432"
+    PGDATABASE: flecos_staging
+    PGUSER: flecos_staging
+    PGPASSWORD: ${SERVICE_PASSWORD_64_DB}
+
+services:
+  db:
+    image: postgres:18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: flecos_staging
+      POSTGRES_USER: flecos_staging
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flecos_staging -d flecos_staging"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *foundation
+    restart: "no"
+    command: ["npm", "run", "migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    <<: *foundation
+    restart: unless-stopped
+    expose:
+      - "3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  worker:
+    <<: *foundation
+    restart: unless-stopped
+    command: ["npm", "run", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  pgdata:

@@ -1,0 +1,54 @@
+Verificación post auditoría 00-A.1 | 2026-12-21 | America/Caracas
+Node: v24.16.0
+> node construir.mjs
+Exit: 0
+> node --test
+✔ vacío (3.6627ms)
+✔ conjunto (0.678ms)
+✔ mixto (0.4739ms)
+✔ propias (1.156ms)
+✔ completo (2.3496ms)
+✔ interacciones del carrito con DOM simulado (8.3826ms)
+✔ 49,98% no inicia producción (6.4896ms)
+✔ foto y pedido deben coincidir (0.5321ms)
+✔ ciclo parcial y pago final (2.2628ms)
+✔ pago completo sin foto no autoriza (0.8597ms)
+✔ incidencia suspende mensajes y despacho (0.9592ms)
+✔ saldo de un centavo bloquea (0.5496ms)
+✔ rechazo de referencia duplicada y exceso (0.6832ms)
+✔ no duplicar foto ni aviso de cierre (1.5661ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 738.0222
+Exit: 0
+> node docs/audits/verify-post-00A1.cjs
+PASS Referencias locales OpenAPI
+PASS operationId únicos y parámetros de mutación
+PASS 80 requisitos únicos, huellas y vínculos de tareas y aceptación
+PASS R013-03 vincula solo T013-02
+PASS 18 decisiones únicas
+PASS Contrato disponibilidad invitada
+PASS Contrato disponibilidad clienta
+PASS Contrato cotización propia
+PASS Contrato cotización ajena
+PASS Contrato reporte propio
+PASS Contrato reporte ajeno
+PASS Contrato listado propio
+PASS Contrato lectura ajena
+PASS Contrato confirmación clienta
+PASS Contrato confirmación caja asignada
+PASS Contrato caja sin ámbito
+PASS Contrato alta reclamo propio
+PASS Contrato alta reclamo ajeno
+PASS Contrato detalle reclamo ajeno
+PASS Contrato invitado sin reclamos
+PASS Q16 permanece OPEN
+PASS Patrones de secretos en archivos de texto
+{"checks":22,"failures":0,"requirements":80,"refs":500,"operations":42,"decisions":18,"contractScenarios":15,"openapiSha256":"7ec64b8c140334b8f56d2e02225b8c27cb994e71f9e42bbcbd5f3296b26898a2"}
+Exit: 0
+Archivos demo alterados por construcción: 0
