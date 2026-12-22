@@ -35,12 +35,12 @@ jobs:
         run: |
           set -euo pipefail
           BASE=6064fa5213dcab48b352646eef72f0f87df5c66d
-          LOCAL=a80ff349ae92a8e3b99f1606f04cff4fff55ffbc
+          LOCAL=d192dfe39a3b3c0cdff79d61ea422e3a3287cfd3
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE"
           cp integration.bundle "$RUNNER_TEMP/integration.bundle"
           git config user.name "FLECOS validation"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch "$RUNNER_TEMP/integration.bundle" refs/heads/loop/00b-monorepo
+          git fetch "$RUNNER_TEMP/integration.bundle" refs/heads/loop/00b-reconciliation
           test "$(git rev-parse FETCH_HEAD)" = "$LOCAL"
           git checkout -B integrated "$BASE"
           git merge -s ours --no-commit --no-ff --allow-unrelated-histories "$LOCAL"
