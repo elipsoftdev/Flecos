@@ -33,6 +33,8 @@ test('importaciones relativas de aplicaciones y paquete resuelven', () => {
   function walk(dir) {
     for (const entry of fs.readdirSync(dir,{withFileTypes:true})) {
       if (['node_modules','.next'].includes(entry.name)) continue;
+      // Next generates imports under .next; these do not exist before the build.
+      if (entry.name === 'next-env.d.ts') continue;
       const file=path.join(dir,entry.name);
       if (entry.isDirectory()) walk(file);
       else if (/\.(ts|tsx|mjs)$/.test(file)) {
