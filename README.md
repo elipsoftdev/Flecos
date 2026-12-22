@@ -1,6 +1,20 @@
 # FLECOS • Proyecto tecnológico
 Caracas · @flecos.ccs · Inicio del proyecto · 20 de diciembre de 2026
 
+## Estructura del monorepo · 00-B
+
+- apps/web · Next.js, rutas de salud y entrada web.
+- apps/worker · consumidor local de outbox.
+- packages/foundation · dominio, configuración y acceso PostgreSQL compartidos.
+- migrations y scripts · migraciones y utilidades locales restringidas.
+- tests · pruebas de estructura, dominio, integración y simuladores históricos.
+- docs y specs · decisiones, contratos, trazabilidad y auditorías.
+
+## Verificación local
+
+Usar Node 24 y npm. Una vez disponible el lockfile verificado, ejecutar npm ci, npm run typecheck, node --test y npm run build. Para pruebas SQL usar exclusivamente una base flecos_test aislada y las instrucciones de scripts/rollback-local.mjs. Consultar el estado real en docs/audits/007-monorepo-scaffold.md.
+
+00-B sigue pendiente de validación completa. No iniciar ciclo 01 ni desplegar.
 ## Objetivo
 Que una clienta pueda pasar de un reel a un pedido listo para coser, sin repetir por WhatsApp lo que ya eligió. El equipo debe saber qué producir, con qué materiales, para cuándo y cuánto queda por cobrar.
 

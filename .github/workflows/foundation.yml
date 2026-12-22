@@ -1,0 +1,41 @@
+name: FLECOS foundation
+on:
+  workflow_dispatch:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-bookworm
+        env:
+          POSTGRES_DB: flecos_test
+          POSTGRES_USER: flecos_test
+          POSTGRES_PASSWORD: ci-ephemeral-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U flecos_test -d flecos_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      FLECOS_ENV: test
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGDATABASE: flecos_test
+      PGUSER: flecos_test
+      PGPASSWORD: ci-ephemeral-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:legacy
+      - run: npm run migrate
+      - run: npm run test:db
+      - run: node scripts/rollback-local.mjs --confirm-local-rollback
+      - run: npm run migrate
+      - run: npm run test:db
+      - run: npm run build

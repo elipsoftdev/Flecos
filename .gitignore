@@ -30,3 +30,20 @@ coverage/
 Thumbs.db
 
 *.zip.sha256
+pgdata/
+.runtime/
+
+# Copias, bases locales y configuración de herramientas
+backups/
+*.bak
+*.backup
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+.npmrc
+.npm/
+.turbo/
+.vercel/
+.pnpm-store/

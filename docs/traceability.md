@@ -84,3 +84,49 @@ Revisión por SHA-256 abreviado de spec.md. Los escenarios son previstos. Las 14
 |R014-01|CONFIRMED|[014-data-minimization](../specs/014-data-minimization/spec.md) · 195e53064273|T014-01|A014-01|Previsto|
 |R014-02|CONFIRMED|[014-data-minimization](../specs/014-data-minimization/spec.md) · 195e53064273|T014-02|A014-02|Previsto|
 |R014-03|CONFIRMED|[014-data-minimization](../specs/014-data-minimization/spec.md) · 195e53064273|T014-03|A014-03, A014-04|Previsto|
+
+
+## Avance de fundación 00-B · 21 dic 2026
+
+La tabla anterior conserva la aceptación prevista de la base 00-A.1. Los resultados siguientes cubren únicamente la implementación local parcial.
+
+|Requisito|Implementación local|Verificación actual|
+|---|---|---|
+|R000-01 |app, src y workers|Estructura escrita. Build y tipado completo pendientes|
+|R000-02 |compose.yaml, migrations y configuración local|Compose config PASS. Migración y restauración pendientes|
+|R000-03 |src/foundation/domain.ts y command-service.ts|Política de rol y objeto en unidad PASS. Sesión SQL pendiente|
+|R000-04 |command-service.ts y migración 001|Transacción e idempotencia escritas. Concurrencia pendiente|
+|R000-05 |workers/outbox.ts|Reintento y revisión escritos. Integración pendiente|
+|R000-06 |src/foundation/domain.ts|Umbral con enteros bigint PASS. Tasa y reloj completos pendientes|
+|R000-07 |configuración cerrada y errores saneados|Configuración local PASS. Almacenamiento y observabilidad pendientes|
+|R000-08 |tests/foundation y CI|7 pruebas unitarias PASS. Build y accesibilidad pendientes|
+|R000-09 |recursos sintéticos en command-service.ts|Prueba de contención PostgreSQL preparada, sin ejecutar|
+
+## Integración en raíz canónica · 21 dic 2026
+
+Evidencia detallada en [006 · Integración 00-B](audits/006-integration-00B.md). Se integró el árbol de trabajo de la fundación en C:\dev\Flecos. Git de la raíz sigue bloqueado por permisos de .git. La rama y el commit base se conservan en la carpeta de fundación.
+
+|Requisitos|Resultado de esta integración|
+|---|---|
+|`R000-01, R000-08`|21 pruebas locales y verificación documental aprobadas. Tipado aprobado con dependencias parciales. Build Next pendiente.|
+|`R000-02`|Compose Coolify válido sintácticamente. Docker y migración PostgreSQL bloqueados.|
+|`R000-03, R000-04, R000-05, R000-09`|Política y dominio probados en unidad. Pruebas de sesión SQL, concurrencia, idempotencia persistente y outbox pendientes.|
+|`R000-06, R000-07`|Pruebas de dominio y configuración disponibles aprobadas. Observabilidad y recuperación pendientes.|
+
+La aceptación de los demás requisitos sigue prevista. No se habilita ciclo 01 ni publicación.
+## Monorepo 00-B · estructura local
+
+Las rutas previas de código corresponden a la fundación anterior. La estructura vigente usa apps/web, apps/worker y packages/foundation. Ver ADR 005 y auditoría 007.
+
+|Alcance|Implementación y evidencia|
+|---|---|
+|Estructura de fundación|Workspaces privados, paquetes y rutas verificados por tests/monorepo.test.js|
+|Pruebas locales|Pruebas históricas, dominio y estructura ejecutadas. Build y pruebas SQL pendientes|
+|Control de versiones|Git de raíz bloqueado por permisos. Historial disponible en la fundación fuente|
+Estado actualizado de GitHub y validación local en [008](audits/008-monorepo-verification.md). Primer push pendiente.
+
+## Revisión de la copia de trabajo 00-B
+
+La copia de revisión recuperó el historial Git. El tipado, la compilación con Webpack, las pruebas locales y la comprobación HTTP pasaron. Se verificó una migración y reversión en PostgreSQL aislado. La instalación limpia del lockfile sigue pendiente por falta de acceso al registro. Ver [009](audits/009-validacion-local-00B.md).
+
+El remoto contiene una POC estática independiente. Su integración requiere revisar los conflictos y preservar ambos historiales. Ciclo 01 y publicación siguen pendientes.

@@ -1,5 +1,5 @@
 # FLECOS · guía de trabajo
-Construir de forma incremental una tienda de moda personalizada online para Venezuela. Conservar instrucciones del propietario y del entorno COD-Flecos. Leer instrucciones anidadas antes de intervenir. Este encargo termina en documentación, sin despliegue, push, merge ni conexiones productivas.
+Construir de forma incremental una tienda de moda personalizada online para Venezuela. Conservar instrucciones del propietario y del entorno COD-Flecos. Leer instrucciones anidadas antes de intervenir. El alcance de cada encargo lo define la autorización vigente. 00-B prepara y verifica la fundación local. Sin despliegue ni conexiones productivas. El primer push requiere autorización vigente y validación completa. Ciclo 01 requiere autorización.
 
 ## Autoridad
 1. Mandato vigente y decisiones explícitas fechadas del propietario en docs/decisions/product-owner-decisions.md. Respetar los límites de seguridad y alcance.

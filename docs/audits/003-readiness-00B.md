@@ -15,3 +15,8 @@ La fundación local puede prepararse tras resolver P0 y aprobar su alcance. Las 
 ## Criterio de entrada
 
 Leer AGENTS.md, decisiones DEC, auditorías, constitución, plan, contratos y trazabilidad. Verificar Git, base y cambios locales. Repetir pruebas originales. Solicitar autorización expresa para ejecutar 00-B. No conectar proveedores, crear remotos ni hacer push o despliegue.
+
+
+## Seguimiento 00-B · 21 dic 2026
+
+La copia de trabajo autorizada dispone de Git local en C:\workspace\Flecos-00B-Foundation y la base documental 1cb064d. La integración a C:\dev\Flecos y cualquier remoto siguen pendientes de decisión del propietario. Ver 005-foundation-local.md.

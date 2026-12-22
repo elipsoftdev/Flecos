@@ -1,0 +1,15 @@
+{
+  "name": "@flecos/foundation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./domain": "./src/foundation/domain.ts",
+    "./config": "./src/config/local.ts",
+    "./commands": "./src/foundation/command-service.ts",
+    "./postgres": "./src/infrastructure/postgres.ts"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
+}
