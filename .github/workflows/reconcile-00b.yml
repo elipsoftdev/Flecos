@@ -67,5 +67,14 @@ jobs:
           node scripts/rollback-local.mjs --confirm-local-rollback
           npm run migrate
           npm run test:db
-      - name: Publish validated merge to review branch
-        run: git push origin HEAD:refs/heads/validation/00b-integrated-20261221
+      - name: Package validated merge history
+        run: |
+          git rev-parse HEAD
+          git rev-parse HEAD^1 HEAD^2 HEAD:poc/static
+          git bundle create "$RUNNER_TEMP/Flecos-integrated.bundle" HEAD
+          git bundle verify "$RUNNER_TEMP/Flecos-integrated.bundle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flecos-validated-history
+          path: ${{ runner.temp }}/Flecos-integrated.bundle
+          retention-days: 14
