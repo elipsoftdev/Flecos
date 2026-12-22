@@ -1,0 +1,71 @@
+name: Reconcile and validate 00-B
+on:
+  push:
+    branches: [automation/00b-validation-20261221]
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-bookworm
+        env:
+          POSTGRES_DB: flecos_test
+          POSTGRES_USER: flecos_test
+          POSTGRES_PASSWORD: ci-ephemeral-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U flecos_test -d flecos_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      FLECOS_ENV: test
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGDATABASE: flecos_test
+      PGUSER: flecos_test
+      PGPASSWORD: ci-ephemeral-only
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Integrate both histories and preserve POC
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=6064fa5213dcab48b352646eef72f0f87df5c66d
+          LOCAL=a80ff349ae92a8e3b99f1606f04cff4fff55ffbc
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE"
+          cp integration.bundle "$RUNNER_TEMP/integration.bundle"
+          git config user.name "FLECOS validation"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch "$RUNNER_TEMP/integration.bundle" refs/heads/loop/00b-monorepo
+          test "$(git rev-parse FETCH_HEAD)" = "$LOCAL"
+          git checkout -B integrated "$BASE"
+          git merge -s ours --no-commit --no-ff --allow-unrelated-histories "$LOCAL"
+          git read-tree --reset -u "$LOCAL"
+          git read-tree --prefix=poc/static/ -u "$BASE"
+          git commit -m "merge: reconcile FLECOS monorepo and preserve static POC"
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test "$(git rev-parse HEAD^2)" = "$LOCAL"
+          test "$(git rev-parse HEAD:poc/static)" = "$(git rev-parse "$BASE^{tree}")"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install and validate integrated tree
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          node --test
+          node docs/audits/verify-post-00A1.cjs
+          node --test poc/static/tests/*.test.cjs
+          npm run build
+          npm run migrate
+          npm run test:db
+          node scripts/rollback-local.mjs --confirm-local-rollback
+          npm run migrate
+          npm run test:db
+      - name: Publish validated merge to review branch
+        run: git push origin HEAD:refs/heads/validation/00b-integrated-20261221
